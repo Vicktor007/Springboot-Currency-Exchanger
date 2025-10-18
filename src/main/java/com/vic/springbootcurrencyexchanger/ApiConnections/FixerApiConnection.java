@@ -60,8 +60,6 @@ public class FixerApiConnection implements CurrencyApiProvider {
             assert response.getBody() != null;
             return new StringBuilder(response.getBody());
 
-//        } catch (HttpClientErrorException.TooManyRequests e){
-//            throw new CurrencyConverterFactory.Http$29Exception("Rate limit exceeded: HTTP 429");
         }catch (HttpClientErrorException e) {
             throw new IllegalStateException("Connection failed: " + e.getStatusCode());
         }
